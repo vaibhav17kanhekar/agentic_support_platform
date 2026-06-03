@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'https://agentic-support-platform-4g0q.onrender.com',
+  baseURL: 'https://agentic-support-platform-4g0q.onrender.com/api',
   timeout: 15000,
   headers: { 'Content-Type': 'application/json' },
 })
