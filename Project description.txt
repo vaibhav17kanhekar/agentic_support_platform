@@ -1,0 +1,78 @@
+The 30-Second Elevator Pitch
+(Use this when they first ask "tell me about your project")
+
+"I built an AI-powered customer support dashboard. The idea is simple — instead of a support agent manually reading every ticket and deciding what to do, the system uses an AI agent to automatically read each ticket, categorise it, judge how urgent it is, and suggest a resolution. The support agent then just reviews what the AI recommended and either accepts it, rejects it, or writes their own answer. Every decision gets logged so the system can get smarter over time."
+
+
+Breaking It Down — Plain Language Explanation of Each Part
+What problem does it solve?
+Imagine you work at a company and hundreds of customer complaints come in every day. Someone has to read each one, figure out what it's about, decide how urgent it is, and write a reply. That process is slow, inconsistent, and exhausting. My project automates the boring part — the AI does the first pass, and the human just makes the final call.
+
+The PRD — "I started with a document, not code"
+
+"Before I wrote any code, I created a Product Requirements Document — basically a business plan for the product. I defined who the users are — the support agent who handles tickets day to day, the team lead who monitors performance, and the product manager who tracks trends. I listed out what the product must do, what it should do, and what's nice to have — that's called a MoSCoW framework. I also defined how I'd measure success — things like how many tickets get resolved faster, or how accurate the AI's suggestions are."
+
+Why this impresses interviewers: It shows you think like a PM — you validated the problem and defined success before building anything.
+
+The Backend — "The engine under the hood"
+
+"I built a server that does two things. First, it stores a set of mock support tickets — imagine 50 fake customer complaints covering things like billing issues, login problems, and feature requests. Second, when you click on any ticket, it sends that ticket to an AI model and asks it — what category is this? How urgent is it on a scale of 1 to 5? Is the customer frustrated or calm? And what would be a good reply? The AI sends back all of that in a structured format, and the server passes it to the dashboard."
+
+Simple analogy you can use: "Think of it like sending a letter to a very smart analyst. You hand them the complaint, they read it, and they hand you back a summary with their recommendation — all in a couple of seconds."
+
+The Frontend — "What the user actually sees"
+
+"The dashboard has two main parts. On the left, you see a list of all tickets — each one has a colour-coded badge showing how urgent it is. Red means critical, green means low priority. On the right, when you click a ticket, you see the full details and next to it, the AI's analysis — what it thinks the issue is, how the customer is feeling, how confident the AI is in its recommendation, and what it thinks the reply should be."
+
+Simple analogy: "It's like having a very fast junior colleague who pre-reads every email for you and sticks a Post-it note on each one saying — 'this one's angry, it's about billing, here's what I'd say.'"
+
+The Human-in-the-Loop — "The most important part"
+
+"This is the bit I'm most proud of. The AI never acts on its own — it always shows its work and waits for a human to decide. The support agent can click Accept if they agree, Reject if they disagree, or Override if they want to write something better. Every single decision gets saved. So if the AI keeps getting a certain type of ticket wrong, a product manager can look at the logs and see the pattern. It's the foundation of how you'd improve the AI over time."
+
+What the AI Model is Actually Doing
+Think of the AI model like a very fast, experienced support manager who has read thousands of customer complaints before. When a new ticket comes in, you hand it to this manager and ask them 4 specific questions:
+
+"What is this ticket about? How urgent is it? Is the customer angry or calm? And what should we say back to them?"
+
+The AI reads the ticket's title and description, and replies with structured answers to all four questions at once.
+
+The Exact Prompt You Send to the AI
+In simple terms, your backend sends something like this to the AI:
+
+"You are a customer support analyst. Read the following support ticket and return: the category (billing / auth / technical / feature-request), a priority score from 1 to 5 where 1 is most urgent, the customer's sentiment (positive / neutral / negative), your confidence in this analysis as a percentage, and a suggested resolution in 2–3 sentences."
+
+Then you attach the actual ticket — for example:
+
+"Title: I was charged twice this month. Description: I noticed two identical charges on my bank statement on the 3rd and 4th of April. I need this resolved urgently."
+
+The AI reads that and responds with something like:
+
+Category: billing | Priority: 1 | Sentiment: negative | Confidence: 92% | Suggested resolution: "Apologise for the duplicate charge, ask the customer to share their order ID, and escalate to the billing team for a refund within 24 hours."
+
+That's it. The AI is essentially reading and summarising the ticket, the same way a human analyst would — just in milliseconds.
+
+
+
+How to Handle Follow-Up Interview Questions
+"Why did you choose this project?"
+
+"Customer support is a domain where AI can genuinely help, but you can't have the AI fully automated because a wrong reply to an angry customer can damage trust. It's the perfect use case to demonstrate Human-in-the-Loop design — which is one of the most important concepts in AI product management right now."
+
+"What would you improve if you had more time?"
+
+"I'd add a proper analytics page — showing which ticket categories the AI struggles with most, the override rate per category, and trending issues. That would turn it from a support tool into a product intelligence tool. I'd also replace the mock data with a real integration like Zendesk or Intercom."
+
+"What did you learn from this project?"
+
+"The biggest lesson was that building with AI isn't just about the model — it's about the experience around the model. The confidence score, the override button, the feedback log — none of those are technically complex, but they're what make the product trustworthy. That's the PM thinking: not just what the AI can do, but how humans interact with it."
+
+"What does Human-in-the-Loop mean?"
+
+"It means the AI is never the final decision-maker. It does the heavy lifting — reading, analysing, suggesting — but a human always reviews and approves before anything is acted on. It's especially important in customer-facing products where a bad AI decision has real consequences."
+
+
+The One-Line Summary to End With
+
+"In short — it's a project that shows I can take a business problem, write a product spec, build a working AI-powered solution, and design it responsibly with human oversight built in from the start."
+

@@ -1,0 +1,15 @@
+{
+  "name": "agentic-support-server",
+  "version": "1.0.0",
+  "description": "Backend API for the Agentic Customer Support Intelligence Platform",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  }
+}
