@@ -1,8 +1,13 @@
 import axios from 'axios'
 
+// In dev mode (npm run dev), VITE_API_URL is not set → uses '/api'
+// which Vite proxies to localhost:3001.
+// In production (Vercel), set VITE_API_URL to the Render backend URL.
+const API_BASE = import.meta.env.VITE_API_URL || '/api'
+
 const api = axios.create({
-  baseURL: 'https://agentic-support-platform-4g0q.onrender.com/api',
-  timeout: 15000,
+  baseURL: API_BASE,
+  timeout: 30000, // 30s — Render free tier cold-starts can take 20-30s
   headers: { 'Content-Type': 'application/json' },
 })
 

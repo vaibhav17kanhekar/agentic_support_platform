@@ -91,21 +91,42 @@ concurrently "cd server && npm run dev" "cd client && npm run dev"
 
 ---
 
-## Production Build
+## Production Deployment (Render + Vercel)
 
-### Build the frontend:
+### Backend → Render
+
+1. Go to [render.com](https://render.com) and create a **New Web Service**
+2. Connect your GitHub repo: `vaibhav17kanhekar/agentic_support_platform`
+3. Configure:
+   - **Root Directory**: `server`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+   - **Environment Variables**:
+     - `CLIENT_URL` = your Vercel frontend URL (e.g. `https://your-app.vercel.app`)
+     - `PORT` = `3001` (Render auto-assigns, but good to have)
+4. Deploy — note the URL (e.g. `https://agentic-support-platform-4g0q.onrender.com`)
+
+### Frontend → Vercel
+
+1. Go to [vercel.com](https://vercel.com) and create a **New Project**
+2. Import from GitHub: `vaibhav17kanhekar/agentic_support_platform`
+3. Configure:
+   - **Root Directory**: `client`
+   - **Framework Preset**: Vite
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+   - **Environment Variables**:
+     - `VITE_API_URL` = `https://agentic-support-platform-4g0q.onrender.com/api`
+4. Deploy — your live URL is ready to share!
+
+> **Note:** The `.env.production` file in `client/` provides a default `VITE_API_URL`.
+> Vercel env vars (if set) will override it.
+
+### After Deployment: Update CORS
+
+Once you have your Vercel URL, update the `CLIENT_URL` environment variable on Render:
 ```
-cd client
-npm run build
-```
-
-Output goes to `/client/dist/`.
-
-### Serve statically with Express (update `server/src/index.js`):
-```js
-import { join } from 'path'
-app.use(express.static(join(__dirname, '../../client/dist')))
-app.get('*', (req, res) => res.sendFile(join(__dirname, '../../client/dist/index.html')))
+CLIENT_URL=https://your-app.vercel.app
 ```
 
 ---
@@ -126,12 +147,14 @@ app.get('*', (req, res) => res.sendFile(join(__dirname, '../../client/dist/index
 
 ```
 Agentic Support Platform/
-├── server/          # Node.js Express API
+├── server/          # Node.js Express API (deploy to Render)
 │   └── src/
 │       ├── data/    # Ticket generator + feedback.json
 │       ├── services/# AI analysis engine
 │       └── routes/  # Express route handlers
-├── client/          # Vite + React dashboard
+├── client/          # Vite + React dashboard (deploy to Vercel)
+│   ├── .env.production  # Production API URL
+│   ├── vercel.json      # Vercel config
 │   └── src/
 │       ├── components/  # UI components
 │       ├── hooks/       # Custom React hooks
@@ -140,3 +163,4 @@ Agentic Support Platform/
 ├── RETROSPECTIVE.md
 └── DEPLOYMENT.md
 ```
+
